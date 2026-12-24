@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tauri App</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <main class="container">
+
+      <!-- Speed field -->
+      <form>
+        <label for="cps_input">Clicks per second:</label>
+        <input id="cps_input" type="number" min="1" max="1000" placeholder="3">
+      </form>
+
+      <!-- Delay field -->
+      <form>
+        <label for="delay_input">Delay (ms):</label>
+        <input id="delay_input" type="number" min="0" placeholder="1000">
+      </form>
+
+      <!-- Hotkey field: click it and press keys to record a combo -->
+      <form>
+        <label for="hotkey_input">Hotkey(s):</label>
+        <input id="hotkey_input" type="text" placeholder="none">
+      </form>
+
+      <!-- Start/Stop button -->
+      <form>
+        <button id="start_stop_button" type="button">Start</button>
+      </form>
+
+
+    </main>
+  </body>
+</html>
