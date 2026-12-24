@@ -2,7 +2,9 @@
 
 A tiny Tauri auto-clicker. Hold the left mouse button (optionally with a hotkey
 combo) and it starts injecting clicks at your chosen CPS after a delay (or not, 
-0ms). 
+0ms).
+
+![ClickClickClick screenshot](src/assets/screenshot.png)
 
 ## Structure
 

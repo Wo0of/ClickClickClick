@@ -201,6 +201,7 @@ fn worker() {
 // called from the frontend via invoke("start", ...).
 #[tauri::command]
 fn start(cps: f64, delay_ms: u64, hotkey: String) {
+    let cps = cps.min(35.0); // cap at 35
     CPS_BITS.store(cps.to_bits(), Ordering::Relaxed);
     DELAY_MS.store(delay_ms, Ordering::Relaxed);
     HOTKEY_KEYS.store(parse_hotkey(&hotkey), Ordering::Relaxed);
@@ -222,7 +223,12 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![start, stop])
-        .setup(|_app| {
+        .setup(|app| {
+            use tauri::Manager;
+            // window icon: config has no icon field; include_image! embeds the png so it works in dev + build
+            for window in app.webview_windows().values() {
+                let _ = window.set_icon(tauri::include_image!("icons/128x128.png"));
+            }
             unsafe { SetWindowsHookExW(WH_MOUSE_LL, Some(hook), None, 0)?; }
             std::thread::spawn(worker);
             Ok(())

@@ -1,7 +1,14 @@
 const { invoke } = window.__TAURI__.core;
 
 const button = document.getElementById("start_stop_button");
+const cpsInput = document.getElementById("cps_input");
 let running = false;
+
+//cps cap: field snaps back to 35 when you leave it with a higher value
+cpsInput.addEventListener("change", () => {
+  const v = Number(cpsInput.value);
+  if (Number.isFinite(v) && v > 35) cpsInput.value = 35;
+});
 
 //start/stop button
 button.addEventListener("click", async () => {
@@ -9,7 +16,7 @@ button.addEventListener("click", async () => {
   button.textContent = running ? "Stop" : "Start";
   if (running) {
     //read the fields
-    const cps = Number(document.getElementById("cps_input").value) || 3;
+    const cps = Math.min(Number(cpsInput.value) || 3, 35);
     //delay: empty = 1000, 0 = instant, garbage = 1000, never negative
     const delayRaw = document.getElementById("delay_input").value.trim();
     let delay = delayRaw === "" ? 1000 : Number(delayRaw);
